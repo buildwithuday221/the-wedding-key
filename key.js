@@ -2,9 +2,12 @@
 // of the keyhole. Distances are fractions of the length of the key.
 // Seconds, tip x/y, in-plane angle, roll, yaw, depth inside the lock.
 const poses = [
-  [1.94, 0.5, 0.98, 0, 0, 0, 0],
-  [2.04, 0.51, 0.95, -4, 0, 0, 0],
-  [2.2, 0.615, 0.75, -17, 0, 0, 0],
+  // Lift on the first tap, then meet the original turn on the music cue.
+  [0, 0.5, 0.98, 0, 0, 0, 0],
+  [0.18, 0.51, 0.915, -4, 0, 0, 0],
+  [0.85, 0.55, 0.81, -10, 0, 0, 0],
+  [1.65, 0.615, 0.64, -21, 0, 0, 0],
+  [2.16, 0.65, 0.43, -34, 0, 0, 0],
   [2.4, 0.65, 0.26, -53, 0, 0, 0],
   [2.5, 0.49, 0.08, -88, 4, 0, 0],
   [2.6, 0.38, 0.025, -124, 15, 0, 0],
@@ -70,10 +73,10 @@ export function drawOpening(cover, seconds) {
   key.style.setProperty('--face', 1 - progress(seconds, 5.47, 6.46));
   key.parentElement.style.setProperty(
     '--lift',
-    progress(seconds, 1.97, 2.6) * (1 - progress(seconds, 3.65, 5.5)),
+    progress(seconds, 0, 2.4) * (1 - progress(seconds, 3.65, 5.5)),
   );
-  cover.classList.toggle('lifting', seconds >= 1.94);
-  cover.querySelector('.intro').style.opacity = 1 - progress(seconds, 1.99, 2.73);
+  cover.classList.toggle('lifting', seconds > 0);
+  cover.querySelector('.intro').style.opacity = 1 - progress(seconds, 0, 0.68);
   cover.querySelector('.lock i').style.opacity = progress(seconds, 6.14, 6.82);
   cover.style.opacity = 1 - progress(seconds, 8.17, 8.72);
 }

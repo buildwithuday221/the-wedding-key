@@ -1,4 +1,4 @@
-import { drawOpening, progress } from './key.js?v=7';
+import { drawOpening, progress } from './key.js?v=8';
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement,
   cover = $('#cover'),
@@ -37,7 +37,7 @@ window.addEventListener(
 let playback;
 let guided = false;
 function takeControl(event) {
-  if (event.target.closest?.('#sound')) return;
+  if (!cover.hidden || event.target.closest?.('#sound')) return;
   guided = false;
 }
 for (const event of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
@@ -85,8 +85,9 @@ function scrollPosition(cues, seconds) {
 // Use audio presentation time, including buffering, for the first pass.
 // A blocked or unavailable audio file must never trap a guest on the cover.
 function reelClock() {
+  const tappedAt = Number(cover.dataset.started);
   let last = 0,
-    movedAt = performance.now(),
+    movedAt = tappedAt,
     fallback;
   return () => {
     const now = performance.now();
@@ -97,14 +98,16 @@ function reelClock() {
       movedAt = now;
       last = seconds;
     }
-    if (music.error || music.paused || now - movedAt > 1800) fallback = now - last * 1000;
-    return last;
+    // Let the first lift respond even while the browser buffers the song.
+    // Ease back onto the soundtrack before the key reaches the lock.
+    const lag = Math.max(0, (now - tappedAt) / 1000 - last);
+    const lead = 0.6 * (1 - Math.exp(-lag / 0.6));
+    const elapsed = last + lead * (1 - progress(last, 0, 1.5));
+    if (music.error || music.paused || now - movedAt > 1800) fallback = now - elapsed * 1000;
+    return elapsed;
   };
 }
 function openInvitation() {
-  if (root.classList.contains('opening')) return;
-  play();
-  root.classList.add('opening');
   for (const clip of document.querySelectorAll('video')) {
     clip.muted = true;
     if (!reduced.matches) clip.play().catch(() => {});
@@ -153,10 +156,12 @@ function openInvitation() {
   }
   playback = requestAnimationFrame(frame);
 }
-cover.addEventListener('click', openInvitation);
+cover.addEventListener('unlock', openInvitation);
+if (cover.dataset.started) openInvitation();
 function closeInvitation() {
   cancelAnimationFrame(playback);
   guided = false;
+  delete cover.dataset.started;
   drawOpening(cover, 0);
   scrollTo(0, 0);
   for (const clip of document.querySelectorAll('audio,video')) {

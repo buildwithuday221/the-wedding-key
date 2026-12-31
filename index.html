@@ -22,8 +22,9 @@
     <link rel="preload" href="assets/cinzel.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href="assets/gold-key.webp" />
     <link rel="preload" as="image" href="assets/key-edge.svg" />
-    <link rel="stylesheet" href="style.css?v=7" />
-    <script type="module" src="invite.js?v=7"></script>
+    <link rel="modulepreload" href="key.js?v=8" />
+    <link rel="stylesheet" href="style.css?v=8" />
+    <script type="module" src="invite.js?v=8"></script>
   </head>
   <body>
     <audio id="song" preload="auto" loop src="assets/song.m4a"></audio>
@@ -38,6 +39,21 @@
         <span class="intro">Arthur &amp; Lilit <small>Tap to unlock</small></span>
       </span>
     </button>
+    <script>
+      // A guest can tap before the animation modules have downloaded.
+      // Start the music inside that gesture and remember it for the animation.
+      document.getElementById('cover').addEventListener('click', (event) => {
+        const cover = event.currentTarget;
+        if (cover.dataset.started) return;
+        cover.dataset.started = performance.now();
+        document.documentElement.classList.add('opening');
+        document
+          .getElementById('song')
+          .play()
+          .catch(() => {});
+        cover.dispatchEvent(new Event('unlock'));
+      });
+    </script>
     <button id="back" hidden aria-label="Return to the cover">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l-7 7 7 7" /></svg>
     </button>
