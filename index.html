@@ -239,5 +239,63 @@
         <p id="copied" role="status"></p>
       </footer>
     </main>
+    <script>
+      // This counter runs independently of the cover, media and RSVP handlers.
+      (() => {
+        const key = 'the-wedding-key.exclude';
+        const cover = document.getElementById('cover');
+        let excluded = false;
+        let opened = false;
+        let unlocked = false;
+        function excludeBrowser() {
+          if (location.hash !== '#owner') return;
+          excluded = true;
+          const note = document.createElement('div');
+          note.setAttribute('role', 'status');
+          note.style.cssText =
+            'position:fixed;top:6%;left:5%;width:90%;z-index:4;pointer-events:none;font-size:16px';
+          try {
+            localStorage.setItem(key, '1');
+            note.textContent = 'This browser is excluded from the count.';
+            history.replaceState(null, '', location.pathname);
+          } catch {
+            note.textContent = 'Only this visit is excluded. Browser storage is unavailable.';
+          }
+          document.body.append(note);
+          setTimeout(() => note.remove(), 5000);
+        }
+        excludeBrowser();
+        window.addEventListener('hashchange', excludeBrowser);
+        function count(event) {
+          try {
+            if (excluded || localStorage.getItem(key) === '1') return;
+            const url = new URL('/visit', document.querySelector('form').action);
+            url.searchParams.set('event', event);
+            fetch(url, {
+              method: 'POST',
+              credentials: 'omit',
+              referrerPolicy: 'no-referrer',
+              keepalive: true,
+            }).catch(() => {});
+          } catch {
+            // A blocked counter should never affect the invitation.
+          }
+        }
+        function record() {
+          if (document.visibilityState !== 'visible') return;
+          if (!opened) {
+            opened = true;
+            count('open');
+          }
+          if (cover.dataset.started && !unlocked) {
+            unlocked = true;
+            count('unlock');
+          }
+        }
+        cover.addEventListener('unlock', record);
+        document.addEventListener('visibilitychange', record);
+        record();
+      })();
+    </script>
   </body>
 </html>
