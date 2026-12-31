@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" class="locked">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf6f1" />
+    <meta name="robots" content="noindex" />
+    <title>Arthur &amp; Lilit · September 12, 2027</title>
+    <meta
+      name="description"
+      content="You’re invited to the wedding of Arthur and Lilit at Villa Condulmer, Italy. Tap the key to open your invitation."
+    />
+    <meta property="og:title" content="Arthur &amp; Lilit · The Wedding" />
+    <meta property="og:description" content="12 September 2027 · Villa Condulmer, Italy" />
+    <meta
+      property="og:image"
+      content="https://buildwithuday221.github.io/the-wedding-key/assets/poster.webp"
+    />
+    <link rel="canonical" href="https://buildwithuday221.github.io/the-wedding-key/" />
+    <meta property="og:url" content="https://buildwithuday221.github.io/the-wedding-key/" />
+    <link rel="icon" href="assets/escutcheon.webp" />
+    <link rel="preload" href="assets/cinzel.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/gold-key.webp" />
+    <link rel="preload" as="image" href="assets/key-edge.svg" />
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script type="module" src="invite.js?v=6"></script>
+  </head>
+  <body>
+    <audio id="song" preload="auto" loop src="assets/song.m4a"></audio>
+    <button id="cover" aria-label="Unlock Arthur and Lilit’s wedding invitation">
+      <span class="stage">
+        <span class="lock"
+          ><img fetchpriority="high" src="assets/poster.webp" alt="" /><i></i
+        ></span>
+        <span class="socket" aria-hidden="true"
+          ><span id="key"><i></i><i></i><i></i></span
+        ></span>
+        <span class="intro">Arthur &amp; Lilit <small>Tap to unlock</small></span>
+      </span>
+    </button>
+    <button id="back" hidden aria-label="Return to the cover">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l-7 7 7 7" /></svg>
+    </button>
+    <button id="sound" hidden aria-label="Pause music">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3z" />
+        <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+        <path class="off" d="m16 10 5 5m0-5-5 5" />
+      </svg>
+    </button>
+    <main inert>
+      <header tabindex="-1">
+        <video
+          class="palace"
+          muted
+          playsinline
+          loop
+          preload="auto"
+          poster="assets/chandelier.webp"
+          src="assets/chandelier.mp4"
+          aria-label="Candlelit crystal chandelier beneath a garden arch"
+        ></video>
+        <div class="heading">
+          <p class="label">The wedding of</p>
+          <h1>Arthur <span class="amp">&amp;</span> Lilit</h1>
+          <span class="ornament"></span>
+          <time datetime="2027-09-12">12.09.27</time>
+        </div>
+      </header>
+      <section class="invitation">
+        <div data-show>
+          <h2>The<br />Simonyan and Ohanyan<br />families</h2>
+          <p>joyfully invite you to celebrate<br />the wedding of</p>
+          <p class="script">Arthur <span class="amp">&amp;</span> Lilit</p>
+          <p>as they begin their new<br />chapter together.</p>
+          <p>Your presence would make this<br />special day even more meaningful.</p>
+        </div>
+        <div class="portrait" data-show>
+          <img src="assets/img-01.webp" alt="The bride and groom beneath her veil" />
+        </div>
+        <blockquote data-show>
+          <p class="script">
+            “Therefore what God has joined<br />together, let no man put<br />asunder.”
+          </p>
+          <cite class="label">Mark 10:9</cite>
+        </blockquote>
+      </section>
+      <section class="countdown" data-show>
+        <h2>Time left</h2>
+        <span class="ornament"></span>
+        <div class="clock" role="timer" aria-label="Time until the reception">
+          <div><span>00</span> Days</div>
+          <div><span>00</span> Hours</div>
+          <div><span>00</span> Minutes</div>
+          <div><span>00</span> Seconds</div>
+        </div>
+      </section>
+      <video
+        class="garland"
+        data-show
+        muted
+        playsinline
+        loop
+        preload="auto"
+        poster="assets/strands.webp"
+        src="assets/strands.mp4"
+        aria-hidden="true"
+      ></video>
+      <section class="timeline">
+        <div data-show>
+          <h2>Timeline</h2>
+          <span class="ornament"></span>
+        </div>
+        <img
+          data-show
+          src="assets/rest-illustration-it-1.webp"
+          alt="Watercolor of Villa Condulmer and its gardens"
+        />
+        <div data-show>
+          <p class="script">Reception</p>
+          <span class="ornament"></span>
+          <time id="reception" datetime="2027-09-12T17:00:00+02:00">17:00</time>
+          <h3>Villa Condulmer</h3>
+          <p>Address: Via Preganziol 1, 31021 Zerman<br />TV, Italy</p>
+          <a
+            class="pill"
+            href="https://www.google.com/maps/search/?api=1&amp;query=Villa+Condulmer+Via+Preganziol+1+Zerman+Italy"
+            target="_blank"
+            rel="noopener"
+            >View on map</a
+          >
+        </div>
+      </section>
+      <section class="dress">
+        <div data-show>
+          <h2>Dress code</h2>
+          <span class="ornament"></span>
+          <p>
+            We kindly ask you to<br />wear elegant attire<br />in the colours of the palette below.
+          </p>
+        </div>
+        <div
+          class="palette"
+          role="img"
+          aria-label="Champagne, camel, grey-green and sage green"
+          data-show
+        >
+          <i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+      <img class="light" data-show aria-hidden="true" alt="" src="assets/crystals.webp" />
+      <section class="rsvp">
+        <div data-show>
+          <h2>RSVP</h2>
+          <span class="ornament"></span>
+          <p>Please confirm your presence by<br />August 12</p>
+        </div>
+        <form action="https://arthur-lilit-september-2027.lucentether64.chatgpt.site/rsvp" method="post" novalidate>
+          <label class="field">
+            <input
+              name="guest"
+              type="text"
+              placeholder=" "
+              aria-label="First and last name"
+              maxlength="90"
+              autocomplete="name"
+              enterkeyhint="next"
+              required
+            />
+            <span>First Name, Last Name</span>
+          </label>
+          <label class="field">
+            <input
+              name="guests"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder=" "
+              aria-label="Number of guests"
+              enterkeyhint="done"
+              required
+            />
+            <span>Number of guests</span>
+          </label>
+          <fieldset aria-label="Will you attend?">
+            <label
+              ><span
+                ><input type="radio" required name="choice" value="yes" />I’ll be there with
+                joy.</span
+              ></label
+            >
+            <label
+              ><span
+                ><input type="radio" required name="choice" value="no" />I won’t be able to
+                attend.</span
+              ></label
+            >
+          </fieldset>
+          <button type="submit" class="pill">Confirm</button>
+          <p id="status" role="status"></p>
+        </form>
+      </section>
+      <section class="ending">
+        <div data-show>
+          <p class="script">We look forward to seeing you.</p>
+          <span class="ornament"></span><time datetime="2027-09-12">12 · 09 · 2027</time>
+        </div>
+        <button aria-label="Return to the beginning" data-show id="replay">
+          <img src="assets/gold-key.webp" alt="" />
+        </button>
+      </section>
+      <footer>
+        <a href="https://www.invitationsstudio.com/templates/verona" rel="noopener" target="_blank">
+          <span class="studio">i<b>S</b>tudio</span>
+          Verona by iStudio
+        </a>
+        <button id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 16V2m-5 5 5-5 5 5M6 10H4v12h16V10h-2" />
+          </svg>
+          Share invitation
+        </button>
+        <p id="copied" role="status"></p>
+      </footer>
+    </main>
+  </body>
+</html>

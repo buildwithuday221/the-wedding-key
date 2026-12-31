@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 70">
+ <defs>
+  <linearGradient id="gold">
+   <stop stop-color="#9b6123"/><stop offset=".18" stop-color="#d59445"/><stop offset=".46" stop-color="#ffefbe"/><stop offset=".7" stop-color="#c38132"/><stop offset="1" stop-color="#875023"/>
+  </linearGradient>
+  <radialGradient id="knob" cx=".36" cy=".26" r=".72"><stop stop-color="#ffffea"/><stop offset=".35" stop-color="#ffe8a1"/><stop offset=".74" stop-color="#ad641f"/><stop offset=".95" stop-color="#eab76a"/><stop offset="1" stop-color="#a96929"/></radialGradient>
+ </defs>
+ <g fill="url(#gold)" stroke="#a86929" stroke-width=".6">
+  <path d="M10 2Q13 0 16 2L17 15Q20 26 17 34L16 63Q13 68 10 63L9 34Q6 26 9 15Z"/>
+  <path d="M9 7H17V9H9ZM8 13H18V15H8ZM8 47H18V50H8ZM9 53H17V55H9Z"/>
+  <circle cx="13" cy="30" r="10" fill="url(#knob)"/>
+  <ellipse cx="13" cy="30" rx="4" ry="11"/>
+ </g>
+</svg>
