@@ -770,6 +770,9 @@ form .pill:disabled {
   font-size: 4.92cqw;
   letter-spacing: 0.24em;
 }
+#replay img {
+  height: auto;
+}
 #replay {
   width: 32.82%;
   margin-top: 10.26cqw;

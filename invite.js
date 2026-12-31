@@ -1,4 +1,4 @@
-import { drawOpening, progress } from './key.js?v=5';
+import { drawOpening, progress } from './key.js?v=7';
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement,
   cover = $('#cover'),
@@ -123,7 +123,7 @@ function openInvitation() {
   }
   const elapsed = reelClock();
   guided = true;
-  let cues, width, height;
+  let cues, width, height, contentHeight;
   function frame() {
     const seconds = elapsed();
     if (!cover.hidden) {
@@ -136,12 +136,19 @@ function openInvitation() {
       return;
     }
     if (!guided) return;
-    if (!cues || width !== innerWidth || height !== innerHeight) {
+    if (
+      !cues ||
+      width !== innerWidth ||
+      height !== innerHeight ||
+      contentHeight !== root.scrollHeight
+    ) {
+      contentHeight = root.scrollHeight;
       cues = scrollCues();
       width = innerWidth;
       height = innerHeight;
     }
-    scrollTo(0, scrollPosition(cues, seconds));
+    const target = scrollPosition(cues, seconds);
+    scrollTo(0, seconds >= cues.at(-1)[1] ? root.scrollHeight : target);
     if (seconds < cues.at(-1)[1]) playback = requestAnimationFrame(frame);
   }
   playback = requestAnimationFrame(frame);
